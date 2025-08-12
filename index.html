@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>For My One and Only ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comfortaa&family=Patrick+Hand&display=swap');
+
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0;
+      height: 100%;
+      font-family: 'Comfortaa', cursive;
+      background: linear-gradient(135deg, #f9d6d5, #fbe8e8);
+      color: #4b3b3b;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      position: relative;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: fixed;
+      font-size: 1.5rem;
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 1;
+      color: #d94f4f;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% {transform: translateY(100vh) scale(1); opacity: 0.7;}
+      100% {transform: translateY(-10vh) scale(1.5); opacity: 0;}
+    }
+
+    /* Container */
+    .container {
+      background: #fffaf0;
+      width: 420px;
+      max-width: 95vw;
+      height: 600px;
+      border-radius: 25px;
+      box-shadow: 0 15px 45px rgba(209, 92, 92, 0.4);
+      padding: 35px 30px 50px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    /* Pages */
+    .page {
+      flex-grow: 1;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      padding-right: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #d27777 #fde7e7;
+    }
+    .page.active {
+      display: flex;
+    }
+    /* Scrollbar for Firefox */
+    .page {
+      scrollbar-width: thin;
+      scrollbar-color: #d27777 #fde7e7;
+    }
+    /* Scrollbar for WebKit */
+    .page::-webkit-scrollbar {
+      width: 8px;
+    }
+    .page::-webkit-scrollbar-track {
+      background: #fde7e7;
+      border-radius: 10px;
+    }
+    .page::-webkit-scrollbar-thumb {
+      background: #d27777;
+      border-radius: 10px;
+    }
+
+    /* Titles */
+    h1, h2 {
+      font-family: 'Patrick Hand', cursive;
+      color: #9b3c3c;
+      margin-bottom: 16px;
+      text-align: center;
+      text-shadow: 1px 1px 2px #d9a9a9;
+    }
+    h1 {
+      font-size: 2.8rem;
+      letter-spacing: 0.05em;
+    }
+    h2 {
+      font-size: 2.1rem;
+      margin-top: 10px;
+    }
+
+    /* Subtitle & text */
+    .subtitle {
+      font-size: 1.3rem;
+      color: #a35e5e;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    p, li {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      color: #6a4a4a;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Navigation */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    button.nav-btn {
+      background: #b97171;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      padding: 12px 25px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(185,113,113,0.5);
+      transition: background 0.3s ease;
+      user-select: none;
+      flex: 1;
+      margin: 0 5px;
+      min-width: 90px;
+    }
+    button.nav-btn:disabled {
+      background: #d9b5b5;
+      cursor: default;
+      box-shadow: none;
+    }
+    button.nav-btn:hover:not(:disabled) {
+      background: #8a3d3d;
+    }
+
+    /* Music control */
+    .music-control {
+      position: absolute;
+      top: 18px;
+      right: 25px;
+      background: #d25c5c;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(210, 92, 92, 0.7);
+      user-select: none;
+      transition: background 0.3s ease;
+      z-index: 20;
+    }
+    .music-control:hover {
+      background: #a73c3c;
+    }
+
+    /* Quotes list */
+    .quote {
+      font-style: italic;
+      margin-bottom: 15px;
+      position: relative;
+      padding-left: 22px;
+      color: #7a4747;
+    }
+    .quote::before {
+      content: '“';
+      font-size: 2.2rem;
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #d25c5c;
+      font-family: 'Georgia', serif;
+    }
+    .author {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #6e3b3b;
+      text-align: right;
+      margin-top: -12px;
+      margin-bottom: 25px;
+    }
+
+    /* Promise checkmarks */
+    .promise-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .promise-list li {
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #8b3838;
+      position: relative;
+      padding-left: 30px;
+    }
+    .promise-list li::before {
+      content: '✔';
+      color: #d25c5c;
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #6e3e3e;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 350px;
+      margin: 0 auto 20px;
+    }
+    .quiz-options button {
+      padding: 12px 18px;
+      border-radius: 30px;
+      border: 1.5px solid #a76666;
+      background: #f9e5e5;
+      color: #733b3b;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      user-select: none;
+    }
+    .quiz-options button:hover {
+      background: #e5baba;
+    }
+    .quiz-options button[aria-pressed="true"] {
+      background: #d25c5c;
+      color: white;
+      border-color: #a23333;
+    }
+    .quiz-result {
+      font-weight: 700;
+      color: #8c3838;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 1.1rem;
+      min-height: 48px;
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 0 10px;
+    }
+
+    /* Finale sugar mama page */
+    .finale-text {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: #733b3b;
+      margin-bottom: 25px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .disclaimer {
+      font-size: 0.95rem;
+      color: #b44b4b;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: #ffe1e1;
+      border-radius: 15px;
+      padding: 12px 18px;
+      text-align: left;
+      max-width: 390px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 3px 8px rgba(180, 75, 75, 0.3);
+    }
+    .stamp {
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: 900;
+      color: #d54b4b;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.4rem;
+      border: 3px solid #d54b4b;
+      border-radius: 10px;
+      padding: 8px 18px;
+      user-select: none;
+      box-shadow: 0 2px 7px rgba(213, 75, 75, 0.7);
+    }
+
+    /* Cartoon sugar mama image placeholder */
+    .cartoon-sugarmama {
+      font-size: 5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      user-select: none;
+      animation: bounce 1.6s ease infinite;
+      color: #d94f4f;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0);}
+      50% { transform: translateY(-15px);}
+    }
+
+    /* Comparison page paragraphs */
+    #comparisonList p {
+      margin-bottom: 16px;
+      border-bottom: 1px solid #d27777;
+      padding-bottom: 12px;
+    }
+
+    /* Threat page overrides */
+    .page.threat-page {
+      background: #3a0000 !important;
+      color: #ff5c5c !important;
+      font-family: 'Courier New', Courier, monospace !important;
+      text-align: center !important;
+      padding: 30px !important;
+    }
+    .page.threat-page h2 {
+      color: #ff1a1a !important;
+      text-shadow: 0 0 15px #ff0000 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="music-control" aria-label="Play or pause background music">Play Music ▶️</button>
+
+  <div class="container" role="main" aria-live="polite" aria-atomic="true" aria-label="Romantic anniversary gift">
+
+    <!-- Page 1: Welcome -->
+    <section class="page active" aria-label="Welcome page">
+      <h1>For My One and Only ❤️</h1>
+      <p class="subtitle">Since <strong>February 13, 2024</strong>, every day has been brighter with you by my side.</p>
+      <p style="text-align:center; font-size: 1.2rem; font-style: italic; color:#a75858;">You’re my favorite hello and hardest goodbye.</p>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="nextBtn1" aria-label="Go to Love Quotes page">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 2: Love Quotes -->
+    <section class="page" aria-label="Love quotes page">
+      <h2>Words of Love 💕</h2>
+      <div>
+        <div class="quote">“Love is composed of a single soul inhabiting two bodies.”</div>
+        <div class="author">— Aristotle</div>
+        <div class="quote">“Where there is love there is life.”</div>
+        <div class="author">— Mahatma Gandhi</div>
+        <div class="quote">“You don’t love someone for their looks, or their clothes, but because they sing a song only you can hear.”</div>
+        <div class="author">— Oscar Wilde</div>
+        <div class="quote">“To love and be loved is to feel the sun from both sides.”</div>
+        <div class="author">— David Viscott</div>
+        <div class="quote">“Love recognizes no barriers.”</div>
+        <div class="author">— Maya Angelou</div>
+        <div class="quote">“I have decided to stick to love; hate is too great a burden to bear.”</div>
+        <div class="author">— Martin Luther King Jr.</div>
+        <div class="quote">“Love is the only reality, and it is not a mere sentiment. It is the ultimate truth that lies at the heart of creation.”</div>
+        <div class="author">— Rabindranath Tagore</div>
+        <div class="quote">“Love cures people — both the ones who give it and the ones who receive it.”</div>
+        <div class="author">— Karl Menninger</div>
+        <div class="quote">“Being deeply loved by someone gives you strength, while loving someone deeply gives you courage.”</div>
+        <div class="author">— Lao Tzu</div>
+        <div class="quote">“Love is friendship that has caught fire.”</div>
+        <div class="author">— Ann Landers</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn2" aria-label="Go to Welcome page">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn2" aria-label="Go to Little Things I Love About You page">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 3: The Little Things I Love About You -->
+    <section class="page" aria-label="Little things I love about you page">
+      <h2>The Little Things I Love About You ❤️</h2>
+      <ul>
+        <li>Your heart — big, loving, and endlessly patient with me.</li>
+        <li>The way you listen when I need you most 🧡</li>
+        <li>How you remember the tiniest details that show how much you care</li>
+        <li>The little moments we share that turn ordinary days into something special</li>
+        <li>That sparkle in your eyes when you’re happy ✨</li>
+        <li>How you  are a great cook and that you agreed to always be cooking for us (our family)  with love 🍲</li>
+        <li> Your quiet strength that supports me even when I’m falling apart💪❤️</li>
+        <li>The nicknames you come up with 🐻</li>
+        <li>How you make me feel safe and loved every day 🏡</li>
+      </ul>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn3" aria-label="Go to Love Quotes page">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn3" aria-label="Go to Nicknames & Teasing page">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 4: Nicknames & Teasing -->
+    <section class="page" aria-label="Nicknames and teasing page">
+      <h2>My Favorite  Nerd 🧠❤️</h2>
+      <p style="text-align:center; font-style: italic; font-weight: 700; color:#a33a3a; font-size: 1.3rem; margin-bottom: 25px;">
+        Mukwasha Asina Hunhu 😜<br>
+        My Nerdy Hero 🤓<br>
+        The Butter to My Bread 🧈🍞<br>
+        Sugar To My Tea 🍬☕<br>
+      </p>
+      <button class="nav-btn" id="teaseBtn" aria-label="Press for a teasing message">Press me for a tease 😘</button>
+      <p id="teaseOutput" style="text-align:center; margin-top: 20px; font-style: italic; font-weight: 700; color: #8b2323; min-height: 60px;"></p>
+
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn4" aria-label="Go to Little Things I Love About You page">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn4" aria-label="Go to Heartfelt Message page">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 5: Heartfelt Message -->
+    <section class="page" aria-label="Heartfelt message page">
+      <h2>My Heartfelt Message ❤️🔥</h2>
+      <p>
+        Babe, I’m so grateful to have you. You love me even when I’m difficult,  
+        when I make things hard, and you choose me every day.  
+      </p>
+      <p>
+        You’re my rock, my nerdy hero, my safe place.  I know your heart is with me.  
+      </p>
+      <p>
+        Babe, every day with you is a blessing. I promise to love, respect, and cherish you  
+        for all our days to come.  
+      </p>
+      <ul class="promise-list" aria-label="My promises to you">
+        <li>To listen even when I don’t understand.</li>
+        <li>To laugh with you even when times get tough.</li>
+        <li>To be your biggest cheerleader.</li>
+        <li>To never give up on us.</li>
+      </ul>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn5" aria-label="Go to Nicknames and Teasing page">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn5" aria-label="Go to Quiz page">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 6: Quiz -->
+    <section class="page" aria-label="Quiz page">
+      <h2>Quick Quiz: Do We Think Alike? 🤓</h2>
+      <div class="quiz-question" id="quizQuestion">Loading...</div>
+      <div class="quiz-options" id="quizOptions" role="list" aria-label="Answer options"></div>
+      <div class="quiz-result" id="quizResult"></div>
+      <div class="nav-buttons" style="justify-content: center; gap: 10px;">
+        <!-- Nav handled dynamically -->
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn6" aria-label="Go to Heartfelt Message page">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn6" aria-label="Next question or See Results">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 7: Quiz Answers Comparison -->
+    <section class="page" aria-label="Quiz answers comparison page">
+      <h2>Do We Think Alike? 🤔</h2>
+      <p style="text-align:center; margin-bottom: 15px;">
+        Here's how you answered vs. what I would answer. Let's see if we match!
+      </p>
+      <div id="comparisonList" style="max-width: 380px; margin: 0 auto; font-size: 1.1rem; color:#733b3b; line-height:1.5;"></div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn7" aria-label="Go back to Quiz page">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn7" aria-label="Go to Sugar Mama Proposal page">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 8: Sugar Mama Proposal -->
+    <section class="page" aria-label="Sugar mama proposal page">
+      <h2>The Sugar Mama Proposal 💃💰❤️</h2>
+      <div class="cartoon-sugarmama" aria-hidden="true">💃💵</div>
+      <p class="finale-text">
+        P.S. Babe… I think it’s time we got serious about finding you that sugar mama.  
+        You’re wasting your handsomeness for nothing when we could be making money out of it.<br><br>
+        You’ve got so many talents — singing, cooking, making me laugh, <strong>and those bed skills .. pure fire slow deep, and passionate every move full of love and hunger that sets my soul ablaze</strong> 😏🔥.<br><br>
+        Imagine: you, charming and smiling your way into free vacations, luxury dinners, and… more cash than we could spend.  
+        I’ll manage the business side, you just do what you do best 😉.
+      </p>
+      <div class="disclaimer" role="note">
+        <strong>Disclaimer:</strong><br>
+        - Sugar mama must be approved by me first (no exceptions).<br>
+        - 90% of all profits must be paid in the form of hugs, kisses, and unlimited cuddles.<br>
+        - Any funny business without my consent will result in immediate confiscation of you. 💋<br>
+        - Side effects may include: me getting jealous, you getting kidnapped back by me, and endless teasing forever.<br><br>
+        Just kidding… you’re mine forever. ❤️
+      </div>
+      <div style="text-align:center;">
+        <div class="stamp" aria-label="Mine Forever Stamp">MINE FOREVER</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn8" aria-label="Go to Quiz Answers Comparison page">⬅️ Previous</button>
+        <button class="nav-btn" id="nextBtn8" aria-label="Go to Threat page">Next ➡️</button>
+      </div>
+    </section>
+
+    <!-- Page 9: Threats & Cheeky Anniversary -->
+    <section class="page threat-page" aria-label="Threats and anniversary page">
+      <h2>⚠️ WARNING ⚠️</h2>
+      <p style="font-size: 1.2rem; font-weight: 700; max-width: 400px; margin: 20px auto;">
+        Listen here, <em>you</em>.  
+        If you EVER think about getting yourself a sugar mama, a side wife, or any other nonsense,  
+        remember I have watched every episode of <strong>How To Get Away With Murder</strong>, <strong>Criminal Minds</strong>,  
+        and a whole lot more crime shows.<br><br>
+        Don’t test me — I know all the tricks, the moves, and trust me, you don’t want it to be your last day on earth.  
+        Cross me, and it will be your last mistake.<br><br>
+        You’re mine. Mine alone. Forever.  
+      </p>
+      <p style="font-size: 2rem; margin: 30px 0; user-select:none;">🔪😈💀</p>
+      <p style="font-size: 1.5rem; color: #ffb3b3; margin-top: 40px; font-style: italic;">
+        Now that we got that out of the way...<br>
+        <strong>Happy Anniversary, TFOMC,My Love! ❤️🎉</strong><br>
+        Here’s to many more years of love, laughs, and me threatening you with a broomstick 🧹😉.
+      </p>
+      <div class="nav-buttons" style="margin-top: 50px;">
+        <button class="nav-btn" id="prevBtn9" aria-label="Go to Sugar Mama Proposal page">⬅️ Previous</button>
+        <button class="nav-btn" id="firstBtn" aria-label="Go to Welcome page">🏠 Home</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Hearts floating animation -->
+  <script>
+    // Generate floating hearts randomly
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      heart.style.animationDelay = '-' + (Math.random() * 4) + 's';
+      heart.textContent = '❤️';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+
+  <!-- Main script -->
+  <script>
+    // Pages list
+    const pages = document.querySelectorAll('.page');
+
+    function showPage(index) {
+      pages.forEach((p,i) => p.classList.toggle('active', i === index));
+      // If quiz page, load current question
+      if(index === 5) loadQuiz();
+    }
+
+    // Nav button map for quick navigation
+    const navButtons = {
+      nextBtn1: 1,
+      prevBtn2: 0,
+      nextBtn2: 2,
+      prevBtn3: 1,
+      nextBtn3: 3,
+      prevBtn4: 2,
+      nextBtn4: 4,
+      prevBtn5: 3,
+      nextBtn5: 5,
+      prevBtn6: 4,
+      nextBtn6: null, // special, handled in quiz JS
+      prevBtn7: 5,
+      nextBtn7: 7,
+      prevBtn8: 6,
+      nextBtn8: 8,
+      prevBtn9: 7,
+      firstBtn: 0,
+    };
+
+    // Attach nav handlers
+    Object.entries(navButtons).forEach(([id, idx]) => {
+      const btn = document.getElementById(id);
+      if(btn){
+        btn.addEventListener('click', () => {
+          if(idx !== null) showPage(idx);
+        });
+      }
+    });
+
+    // Teasing messages
+    const teasingTexts = [
+      "You’re my Mukwasha Asina Hunhu 😜",
+      "My nerdy hero, forever nerdy and handsome 🤓",
+      "You’re the butter to my bread 🧈🍞",
+      "Sugar to my tea, sweet and perfect 🍬☕",
+      "Promise to always give me your chicken and fries 🍟❤️",
+      "You make my heart do the cha-cha 💃🕺",
+      "Forever my cuddly teddy bear 🧸",
+      "You’re my favorite reason to smile 😘",
+      "If you were a vegetable, you’d be a cute-cumber 🥒",
+      "You’re the cheese to my macaroni 🧀🍝",
+      "Warning:Excessive handsomeness may cause jealousy in others 😏",
+      " Are you secretly a superhero? Because you always steal my heart daily 🦸‍♂️",
+      "Can’t wait for more silly moments with you 🤪"
+    ];
+    const teaseBtn = document.getElementById('teaseBtn');
+    const teaseOutput = document.getElementById('teaseOutput');
+
+    if(teaseBtn && teaseOutput){
+      teaseBtn.addEventListener('click', () => {
+        const idx = Math.floor(Math.random() * teasingTexts.length);
+        teaseOutput.textContent = teasingTexts[idx];
+      });
+    }
+
+    // Quiz data
+    const quizQuestions = [
+      { question: "What’s my favorite way to spend a lazy Sunday with you?", options: ["Watching movies all day", " Cooking together", "Taking  long walk", "Just cuddling and doing nothing"], answer: "Just cuddling and doing nothing" },
+      { question: "What do l think you should wear more often?", options: ["casual tees", "button down shirts", "your smile", "Formal"], answer: "your smile " },
+      { question: "Which movie genre do I love most?", options: ["Romantic", "Horror", "Comedy", "Sci-Fi"], answer: "Romantic" },
+      { question: "What’s my dream vacation spot?", options: ["Paris", "India", "New York", "Korea"], answer: "Korea" },
+      { question: "What color do l love seeing you wear the most ?", options: ["Red", "Blue", "White", "Black"], answer: "White" },
+      { question: "What’s my favorite way to relax?", options: ["Meditation", "Watching movies", "Going for walks", "Sleeping"], answer: "Watching movies" },
+      { question: "What’s one thing I can’t live without?", options: ["Coffee", "Music", "Books", "You"], answer: "You" },
+    ];
+
+    let quizCurrent = 0;
+    const userAnswers = Array(quizQuestions.length).fill(null);
+
+    const quizQuestionEl = document.getElementById('quizQuestion');
+    const quizOptionsEl = document.getElementById('quizOptions');
+    const quizResultEl = document.getElementById('quizResult');
+    const comparisonListEl = document.getElementById('comparisonList');
+
+    function loadQuiz() {
+      quizResultEl.textContent = '';
+      const q = quizQuestions[quizCurrent];
+      quizQuestionEl.textContent = `Q${quizCurrent + 1}: ${q.question}`;
+      quizOptionsEl.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.setAttribute('type', 'button');
+        btn.setAttribute('aria-pressed', userAnswers[quizCurrent] === opt ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          if (btn.getAttribute('aria-pressed') === 'true') {
+            btn.setAttribute('aria-pressed', 'false');
+            userAnswers[quizCurrent] = null;
+          } else {
+            Array.from(quizOptionsEl.children).forEach(b => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            userAnswers[quizCurrent] = opt;
+          }
+        });
+        quizOptionsEl.appendChild(btn);
+      });
+
+      // Update navigation buttons on quiz page
+      const prevBtn = document.getElementById('prevBtn6');
+      const nextBtn = document.getElementById('nextBtn6');
+      prevBtn.disabled = (quizCurrent === 0);
+      nextBtn.textContent = (quizCurrent === quizQuestions.length - 1) ? 'See Results ➡️' : 'Next ➡️';
+    }
+
+    // Quiz navigation buttons on page 6
+    const prevBtn6 = document.getElementById('prevBtn6');
+    const nextBtn6 = document.getElementById('nextBtn6');
+
+    prevBtn6.addEventListener('click', () => {
+      if(quizCurrent > 0){
+        quizCurrent--;
+        loadQuiz();
+      }
+    });
+
+    nextBtn6.addEventListener('click', () => {
+      if(!userAnswers[quizCurrent]){
+        alert('Please select an answer before proceeding.');
+        return;
+      }
+      if(quizCurrent < quizQuestions.length - 1){
+        quizCurrent++;
+        loadQuiz();
+      } else {
+        showPage(6); // Show comparison page
+        showComparison();
+      }
+    });
+
+    // Show comparison page content
+    function showComparison(){
+      if(!comparisonListEl) return;
+      comparisonListEl.innerHTML = '';
+      quizQuestions.forEach((q,i) => {
+        const his = userAnswers[i] ? userAnswers[i] : '(No answer)';
+        const mine = q.answer;
+        const match = his === mine ? '✔️' : '❌';
+        const p = document.createElement('p');
+        p.innerHTML = `<strong>Q${i+1}:</strong> ${q.question}<br>
+                       <span style="color:#6a4a4a;">His answer: <em>${his}</em></span><br>
+                       <span style="color:#a33b3b;">My answer: <em>${mine}</em></span> ${match}`;
+        comparisonListEl.appendChild(p);
+      });
+    }
+
+    // Navigation on comparison page
+    const prevBtn7 = document.getElementById('prevBtn7');
+    const nextBtn7 = document.getElementById('nextBtn7');
+    prevBtn7.addEventListener('click', () => {
+      showPage(5); // Back to quiz page
+      loadQuiz();
+    });
+    nextBtn7.addEventListener('click', () => {
+      showPage(7); // Sugar mama proposal page index
+    });
+
+    // Navigation sugar mama proposal
+    const prevBtn8 = document.getElementById('prevBtn8');
+    const nextBtn8 = document.getElementById('nextBtn8');
+    prevBtn8.addEventListener('click', () => {
+      showPage(6); // Back to comparison page
+    });
+    nextBtn8.addEventListener('click', () => {
+      showPage(8); // Threat page
+    });
+
+    // Navigation threats page
+    const prevBtn9 = document.getElementById('prevBtn9');
+    const firstBtn = document.getElementById('firstBtn');
+    prevBtn9.addEventListener('click', () => {
+      showPage(7); // Back to sugar mama proposal
+    });
+    firstBtn.addEventListener('click', () => {
+      showPage(0); // Back to welcome page
+    });
+
+    // Music control logic
+    const musicControl = document.querySelector('.music-control');
+    let musicPlaying = false;
+    let audio = null;
+
+    musicControl.addEventListener('click', () => {
+      if(!audio){
+        audio = new Audio('https://cdn.pixabay.com/download/audio/2022/03/03/audio_faadf19730.mp3?filename=romantic-soft-guitar-melody-5300.mp3');
+        audio.loop = true;
+      }
+      if(musicPlaying){
+        audio.pause();
+        musicPlaying = false;
+        musicControl.textContent = 'Play Music ▶️';
+      } else {
+        audio.play();
+        musicPlaying = true;
+        musicControl.textContent = 'Pause Music ⏸️';
+      }
+    });
+
+    // Initialize first page
+    showPage(0);
+
+  </script>
+</body>
+</html>
